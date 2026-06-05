@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "typescript",
+    "name": "Opay",
     "slug": "my-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,16 +12,14 @@
       "resizeMode": "contain",
       "backgroundColor": "#00B876"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.durotimi.myapp"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./app/assets/images/icon.png",
+        "foregroundImage": "./app/assets/images/newDesign.png",
         "backgroundColor": "#ffffff"
       },
       "permissions": [
@@ -51,10 +49,7 @@
           "photosPermission": "The app accesses your photos."
         }
       ],
-      [
-        "expo-font",
-        "expo-secure-store"
-      ],
+      ["expo-font", "expo-secure-store"],
       "expo-web-browser"
     ],
     "experiments": {

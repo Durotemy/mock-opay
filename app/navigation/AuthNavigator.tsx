@@ -16,82 +16,23 @@ const AuthNavigator = () => {
       <Stack.Screen
         name={routes.login}
         component={Login}
-        options={{
-          // headerShown: true,
-          // title: 'Login page',
-          headerStyle: {
-            height: 70,
-            backgroundColor: "#00B876",
-            // color:'white'
-          },
-          headerTintColor: "white",
-          headerTitleStyle: {
-            fontSize: 19,
-            shadowColor: "rgba(0, 0, 0, 0.5)",
-            shadowOffset: { width: 2, height: 2 },
-            shadowOpacity: 1,
-            shadowRadius: 10,
-          },
-        }}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name={routes.register}
         component={Register}
-        options={{
-          headerShown: true,
-          title: "Register page",
-          headerStyle: {
-            height: 70,
-            backgroundColor: "#00B876",
-            // color:'white'
-          },
-          headerTintColor: "white",
-          headerTitleStyle: {
-            fontSize: 19,
-            shadowColor: "rgba(0, 0, 0, 0.5)",
-            shadowOffset: { width: 2, height: 2 },
-            shadowOpacity: 1,
-            shadowRadius: 10,
-          },
-        }}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name={routes.authsuccess}
         component={SuccessPage}
-        options={{
-          headerShown: false,
-        }}
+        options={{ headerShown: false }}
       />
-
       <Stack.Screen
         name={routes.details}
         component={ProfileDetails}
-        options={{
-          headerShown: true,
-          title: "Register page > more details",
-          headerStyle: {
-            height: 70,
-            backgroundColor: "#00B876",
-            // color:'white'
-          },
-          headerTintColor: "white",
-          headerTitleStyle: {
-            fontSize: 19,
-            shadowColor: "rgba(0, 0, 0, 0.5)",
-            shadowOffset: { width: 2, height: 2 },
-            shadowOpacity: 1,
-            shadowRadius: 10,
-          },
-        }}
+        options={{ headerShown: false }}
       />
-
-      {/* <Stack.Screen
-                name={routes.authsuccess}
-                component={SuccessPage}
-                options={{
-                    headerShown: false,
-                }}
-            /> */}
     </Stack.Navigator>
   );
 };

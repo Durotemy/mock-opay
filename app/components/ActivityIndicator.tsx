@@ -11,10 +11,8 @@ const ActivityIndicator = ({ visible = false }) => {
       <LottieView
         autoPlay
         loop
-        // style={styles.animation}
-        style={{ width: 100, height: 100 }}
-        // source={require("../../assets/animations/loader.json")}
-        // source={require("../../assets/animations/done.json")}
+        style={{ width: 200, height: 200 }}
+        source={require("../../app/assets/animations/loader.json")}
       />
     </View>
   );

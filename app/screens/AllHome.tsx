@@ -13,9 +13,10 @@ import { AntDesign } from "@expo/vector-icons";
 import { Octicons } from "@expo/vector-icons";
 import Details from "./Details";
 import MoreDetails from "./MoreDetails";
-import { useUser } from "../context/userContext";
+import { userUser } from "../context/userContext";
 import FundAccount from "../Modal/FundAccount";
 import axios from "axios";
+import colors from "../constants/Colors";
 // import { usehandleRefresh } from "../helper/DashBoardHelper";
 
 interface Props {
@@ -27,12 +28,12 @@ const AllHome: React.FC<Props> = () => {
   const [showBalance, setShowBalance] = useState(true);
   const [showModal, setShowModal] = useState<boolean>(false);
 
-  const { user, setUser } = useUser();
+  const { user } = userUser();
   // const { loader, refresh, refreshDetails } = usehandleRefresh();
 
   useEffect(() => {
     if (user?.phoneNumber) {
-      refresh(user.phoneNumber);
+      // refresh(user.phoneNumber);
     }
   }, [user?.phoneNumber]);
 
@@ -64,9 +65,11 @@ const AllHome: React.FC<Props> = () => {
 
   return (
     <Screen>
-      {showModal && <FundAccount setShowModal={setShowModal} />}
+      {showModal && (
+        <FundAccount showModal={showModal} setShowModal={setShowModal} />
+      )}
       <Headers />
-      <View className="bg-green h-38 mt-4 rounded-md flex flex-row justify-between shadow-2xl p-4">
+      <View className="bg-primaryColor h-38 mt-4 rounded-md flex flex-row justify-between shadow-2xl p-4">
         <ScrollView
           //   refreshControl={
           //     <RefreshControl
@@ -113,8 +116,10 @@ const AllHome: React.FC<Props> = () => {
               className="p-2 rounded-2xl align-center text-center  bg-white text-green flex flex-row"
               onPress={handleFund}
             >
-              <AntDesign name="plus" size={20} color="#00B876" />
-              <Text className="pl-1 font-bold text-green">Fund account</Text>
+              <AntDesign name="plus" size={20} color={colors.primaryColor} />
+              <Text className="pl-1 font-bold text-secondaryColor">
+                Fund account
+              </Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

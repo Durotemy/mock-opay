@@ -53,9 +53,7 @@ const AppTextInput = ({
 
     if (icon)
       return (
-        // @ts-ignore
         <MaterialCommunityIcons
-          // @ts-ignore
           name={icon}
           size={18}
           color={colors.gray}
@@ -85,7 +83,6 @@ const AppTextInput = ({
         onPress={() => onChangeText("")}
       />
       <Touchable
-        // @ts-ignore
         visible={otherProps.textContentType === "password"}
         icon={password.isVisible ? "eye-off" : "eye"}
         onPress={password.togglePassword}

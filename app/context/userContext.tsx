@@ -13,7 +13,7 @@ export const UserProvider = ({ children }: UserProviderProps) => {
   );
 };
 
-export const useUser = () => {
+export const userUser = () => {
   const context = useContext(UserContext);
 
   if (!context) {

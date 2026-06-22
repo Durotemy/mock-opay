@@ -1,6 +1,7 @@
 import React from "react";
 import Constants from "expo-constants";
-import { Platform, SafeAreaView, StyleSheet, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Platform, StyleSheet, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 
 interface ScreenProps {

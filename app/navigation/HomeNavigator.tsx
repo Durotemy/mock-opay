@@ -16,13 +16,25 @@ import Transfer from "../screens/Transfer/Transfer";
 import SuccessPage from "../screens/Transfer/SuccessPage";
 import Share from "../screens/Transfer/Share";
 
-export type ScreenNames = ["Home", "Auth"]; // type these manually
-export type RootStackParamList = Record<ScreenNames[number], undefined>;
-// export type StackNavigation = NavigationProp<RootStackParamList>;
+export type ScreenNames = ["Home", "Auth"];
+
+export type RootStackParamList = {
+  allhome: undefined;
+  cards: undefined;
+  scan: undefined;
+  profile: undefined;
+  ProfilePhoto: undefined;
+  login: undefined;
+  register: undefined;
+  details: undefined;
+  opay: undefined;
+  transfer: undefined;
+  success: undefined;
+  share: undefined;
+  authsuccess: undefined;
+};
 
 const Stack = createStackNavigator<RootStackParamList>();
-
-// const Stack = createStackNavigator();
 
 const HomeNavigator = () => {
   return (

@@ -18,6 +18,8 @@ const colors = {
   },
 
   lightRed: "#FFD9C9",
+  primaryColor: "#577067",
+  secondaryColor: "#7b7542",
   black: "#000000",
   gray: "#828282",
   primary: "#B80304",

@@ -18,26 +18,22 @@ import ActivityIndicator from "@/app/components/ActivityIndicator";
 import { validationSchema } from "@/app/helper/authValidationValidation";
 import useLoginUser from "../hooks/useLoginUser";
 import { LoginProps } from "../types";
-// import {} from useLoginUser
+import colors from "@/app/constants/Colors";
 
 const Login = () => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
 
-  // const { login, loading } = useAuth();
   const { mutate, isPending } = useLoginUser();
 
   const handleSubmit = (values: LoginProps) => {
     mutate(values, {
       onSuccess: (user) => {
-        console.log("user is lgoin here", user);
         navigation.navigate(routes.authsuccess);
       },
-      onError: () => {
+      onError: (error) => {
         Alert.alert("Something went wrong");
       },
     });
-
-    // login(values);
   };
 
   const handleRegistration = () => {
@@ -52,14 +48,14 @@ const Login = () => {
       <AppKeyboardAvoidingView>
         <View className="flex h-full  justify-center my-auto">
           <View className="h-4/5 justify-center ">
-            <Text className="text-center font-bold  flex text-[20px] text-green">
+            <Text className="text-center font-bold  flex text-[20px] text-primaryColor">
               Enter your details to login
             </Text>
             <View className="flex justify-center py-4 items-center">
               <MaterialCommunityIcons
                 name="account-lock-open-outline"
                 size={88}
-                color="#00B876"
+                color={colors.primaryColor}
                 className="flex py-4"
               />
             </View>
@@ -67,7 +63,7 @@ const Login = () => {
             <View className="">
               <AppForm
                 initialValues={{ phone: "", password: "" }}
-                onSubmit={(values: any) => handleSubmit(values)}
+                onSubmit={(values: LoginProps) => handleSubmit(values)}
                 validationSchema={validationSchema}
               >
                 <FormField
@@ -86,7 +82,7 @@ const Login = () => {
                   className=" flex items-end text-right my-4"
                   onPress={handleRegistration}
                 >
-                  <Text className="text-green">
+                  <Text className="text-primaryColor">
                     Don't have an account? create one
                   </Text>
                 </TouchableOpacity>

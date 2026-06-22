@@ -2,26 +2,30 @@ import React, { useState } from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Ionicons } from "@expo/vector-icons";
 import routes from "../navigation/routes";
-import { useUser } from "../context/userContext";
+import { userUser } from "../context/userContext";
+import { RootStackParamList } from "../navigation/HomeNavigator";
+import colors from "../constants/Colors";
 
 const Headers = () => {
-  const navigation = useNavigation();
+  type NavProp = NativeStackNavigationProp<RootStackParamList, "allhome">;
+  const navigation = useNavigation<NavProp>();
+
   const [facing, setFacing] = useState("back");
   const [permission, requestPermission] = useCameraPermissions();
 
-  const { user } = useUser();
+  const { user } = userUser();
   const toggleCameraFacing = () => {
-    // @ts-ignore
     navigation.navigate(routes.scan);
   };
 
   const handleProfile = () => {
-    // @ts-ignore
     navigation.navigate(routes.profile);
   };
 
@@ -31,7 +35,7 @@ const Headers = () => {
         <MaterialCommunityIcons
           name={"home-circle-outline"}
           size={30}
-          color={"#00B876"}
+          color={colors.primaryColor}
           onPress={handleProfile}
         />
         <Text className=" pl-4 text-[20px] Captitalize ">Hi, {user?.name}</Text>

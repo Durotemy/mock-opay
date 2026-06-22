@@ -4,6 +4,8 @@ export type User = {
   name: string;
   email: string;
   phoneNumber: string;
+  balance: string;
+  phone: string;
 };
 
 export type UserContextType = {

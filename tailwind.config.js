@@ -11,17 +11,18 @@ module.exports = {
     colors: {
       blue: "#1fb6ff",
       purple: "#7e5bef",
-      white:'#FFFFFF',
+      white: "#FFFFFF",
       pink: "#ff49db",
       orange: "#ff7849",
       green: "#00B876",
-      lightGreen:"#d0f7e9",
-      lighterGreen :"#ecfaf5",
-      black:"#000000",
+      primaryColor: "#577067",
+      secondaryColor: "#7b7542",
+      lightGreen: "#d0f7e9",
+      lighterGreen: "#ecfaf5",
+      black: "#000000",
       "gray-dark": "#273444",
       gray: "#8492a6",
       "gray-light": "#d3dce6",
-
     },
     fontFamily: {
       sans: ["Graphik", "sans-serif"],

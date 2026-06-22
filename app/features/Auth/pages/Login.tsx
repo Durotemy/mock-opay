@@ -1,17 +1,9 @@
 import React from "react";
-import {
-  StyleSheet,
-  Text,
-  View,
-  KeyboardAvoidingView,
-  TouchableOpacity,
-} from "react-native";
-import Screen from "../Screen";
+import { StyleSheet, Text, View, TouchableOpacity, Alert } from "react-native";
+import Screen from "../../../screens/Screen";
 import AppForm from "@/app/components/forms/Forms";
-import * as yup from "yup";
 import FormField from "@/app/components/forms/FormField";
 import SubmitButton from "@/app/components/forms/SubmitButton";
-import AppText from "@/app/components/Text";
 import AppKeyboardAvoidingView from "@/app/components/KeyboardAvoidScrolling";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
@@ -21,51 +13,42 @@ import {
   NavigationProp,
 } from "@react-navigation/native";
 import routes from "@/app/navigation/routes";
-import { Platform } from "react-native";
 import { useAuth } from "@/app/hooks/useAuth";
 import ActivityIndicator from "@/app/components/ActivityIndicator";
-import { Loader } from "@/app/components/Loader";
-
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const passwordRegex = /^(?=.*[A-Z])(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/;
-
-const validationSchema = yup.object().shape({
-  phone: yup
-    .string()
-    .required()
-
-    .label("Phone "),
-
-  password: yup
-    .string()
-    // .matches(
-    //   passwordRegex,
-    //   "Password must contain at least one uppercase letter and one special symbol",
-    // )
-    .required()
-    .label("Password"),
-});
+import { validationSchema } from "@/app/helper/authValidationValidation";
+import useLoginUser from "../hooks/useLoginUser";
+import { LoginProps } from "../types";
+// import {} from useLoginUser
 
 const Login = () => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
 
-  const { login, loading } = useAuth();
+  // const { login, loading } = useAuth();
+  const { mutate, isPending } = useLoginUser();
 
-  const handleSubmit = (values: any) => {
-    console.log("herere", values);
-    login(values);
+  const handleSubmit = (values: LoginProps) => {
+    mutate(values, {
+      onSuccess: (user) => {
+        console.log("user is lgoin here", user);
+        navigation.navigate(routes.authsuccess);
+      },
+      onError: () => {
+        Alert.alert("Something went wrong");
+      },
+    });
+
+    // login(values);
   };
 
   const handleRegistration = () => {
     navigation.navigate(routes.register);
   };
 
-  //   if (loading) {
-  //     return <ActivityIndicator visible={loading} />;
-  //   }
+  if (isPending) {
+    return <ActivityIndicator visible={isPending} />;
+  }
   return (
     <Screen>
-      {/* <ActivityIndicator visible={loading} /> */}
       <AppKeyboardAvoidingView>
         <View className="flex h-full  justify-center my-auto">
           <View className="h-4/5 justify-center ">

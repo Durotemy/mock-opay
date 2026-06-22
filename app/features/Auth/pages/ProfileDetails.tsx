@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";
-import Screen from "../Screen";
+import Screen from "../../../screens/Screen";
 import AppForm from "@/app/components/forms/Forms";
-import * as yup from "yup";
 import FormField from "@/app/components/forms/FormField";
 import SubmitButton from "@/app/components/forms/SubmitButton";
-import AppText from "@/app/components/Text";
 import AppKeyboardAvoidingView from "@/app/components/KeyboardAvoidScrolling";
 import {
   useNavigation,
@@ -14,65 +12,38 @@ import {
 } from "@react-navigation/native";
 import routes from "@/app/navigation/routes";
 import { RouteName } from "@/app/types";
-import axios from "axios";
 import ActivityIndicator from "@/app/components/ActivityIndicator";
-
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const passwordRegex = /^(?=.*[A-Z])[A-Za-z\d@$!%*?&]+$/;
-
-const validationSchema = yup.object().shape({
-  phone: yup.number().required().label("Phone "),
-
-  address: yup.string().required().label("Phone "),
-
-  password: yup
-    .string()
-    // .matches(passwordRegex, 'Password must contain at least one uppercase letter').
-    .required()
-    .label("Password"),
-});
+import { registrationValidationSchema } from "../utils";
+import useCreateUser from "../hooks/useRegisterUser";
+import { ProfileStep2, RegisterDTO } from "../types";
 
 const ProfileDetails = ({ route }: any) => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
-  const [loading, setLoading] = useState(false);
-  console.log("route", route?.params?.values);
+  const { name, email, gender } = route.params.values;
+  const { isPending, mutate } = useCreateUser();
 
-  const res = route?.params?.values;
-  const handleSubmit = async (values: {
-    email: string;
-    password: string;
-    address: string;
-    phone: string;
-  }) => {
+  const handleSubmit = (values: ProfileStep2) => {
     const data = {
-      name: route?.params?.values.name,
-      gender: route?.params?.values?.gender,
-      email: route?.params?.values?.email,
+      name: name,
+      gender: gender,
+      email: email,
       address: values?.address,
       password: values?.password,
       phone: values?.phone,
     };
-    console.log("data here", data);
 
-    try {
-      setLoading(true);
-      console.log("datadata", data);
-      const response = await axios.post(
-        `https://mock-opay-backend.onrender.com/create-user`,
-        data,
-      );
-      setLoading(false);
-      console.log("respnse", response.data);
-      navigation.navigate(routes.authsuccess);
-    } catch (error) {
-      console.log("est tetsts", error);
-      Alert.alert("something went wrong");
-      setLoading(false);
-    }
+    mutate(data, {
+      onSuccess: () => {
+        navigation.navigate(routes.authsuccess);
+      },
+      onError: () => {
+        Alert.alert("Something went wrong");
+      },
+    });
   };
   return (
     <Screen>
-      <ActivityIndicator visible={loading} />
+      <ActivityIndicator visible={isPending} />
       <AppKeyboardAvoidingView>
         <View className=" flex h-full justify-center my-auto">
           <Text className="text-center my-auto  h-[1/5]   text-green font-bold  flex text-[20px]">
@@ -81,11 +52,9 @@ const ProfileDetails = ({ route }: any) => {
           <View className="flex my-auto h-4/5">
             <AppForm
               initialValues={{ address: "", phone: "", password: "" }}
-              // @ts-ignore
-              onSubmit={(values: any) => handleSubmit(values)}
-              validationSchema={validationSchema}
+              onSubmit={(values: RegisterDTO) => handleSubmit(values)}
+              validationSchema={registrationValidationSchema}
             >
-              {/* @ts-ignore */}
               <FormField
                 name={"phone"}
                 width={"80"}

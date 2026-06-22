@@ -1,55 +1,30 @@
-import axios from "axios";
-
-const baseUrl = "https://mock-opay-backend.onrender.com";
-
-interface registerProps {
-  name: string;
-  nickname: string;
-  age: string;
-  balance: string;
-  phone: string;
-  address: string;
-  gender: string;
-  email: string;
-  password: string;
-}
-
-interface transactionProps {
-  senderPhone: string;
-  receiverPhone: string;
-  amount: string;
-}
-
-interface phoneAmountProps {
-  phone: string;
-  amount: string;
-  account?:string,
-}
-
-const register = async (data: registerProps) => {
-  const response = await axios.post(`${baseUrl}/create-user`, data);
-  return response;
-};
+import api from "../service";
+import { phoneAmountProps, transactionProps } from "./types";
 
 const transaction = async (data: transactionProps) => {
-  const response = await axios.post(`${baseUrl}/transaction`, data);
+  const response = await api.post(`/transaction`, data);
   return response;
 };
 
 const fundWallet = async (data: phoneAmountProps) => {
-  const response = await axios.post(`${baseUrl}/fund,`, data);
+  const response = await api.post(`/fund,`, data);
   console.log("response", response);
   return response;
 };
 
 const getAlluser = async () => {
-  const response = await axios.get(`${baseUrl}/alluser`);
+  const response = await api.get(`/alluser`);
   return response;
 };
 
 const userTransaction = async () => {
-  const response = await axios.get(`${baseUrl}/user-transaction`);
+  const response = await api.get(`/user-transaction`);
   return response;
 };
 
-export { register, transaction, fundWallet, getAlluser, userTransaction };
+const refreshHistory = async (phone: string) => {
+  const response = await api.post("/refresh", phone);
+  return response;
+};
+
+export { transaction, fundWallet, getAlluser, userTransaction, refreshHistory };

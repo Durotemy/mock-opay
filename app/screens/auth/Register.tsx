@@ -2,10 +2,8 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Screen from "../Screen";
 import AppForm from "@/app/components/forms/Forms";
-import * as yup from "yup";
 import FormField from "@/app/components/forms/FormField";
 import SubmitButton from "@/app/components/forms/SubmitButton";
-import AppText from "@/app/components/Text";
 import AppKeyboardAvoidingView from "@/app/components/KeyboardAvoidScrolling";
 import {
   useNavigation,
@@ -13,24 +11,10 @@ import {
   NavigationProp,
 } from "@react-navigation/native";
 import routes from "@/app/navigation/routes";
-
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const validationSchema = yup.object().shape({
-  name: yup.string().required("Name is required").label("Name"),
-  nickName: yup
-    .string()
-
-    .label("Name"),
-
-  email: yup
-    .string()
-    .required()
-    .matches(emailRegex, "Invalid email address")
-    .label("Email Address"),
-
-  gender: yup.string().required().label("Email Address"),
-});
+import {
+  initialValues,
+  registerValidationSchema,
+} from "@/app/helper/authValidationValidation";
 
 const Register = () => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
@@ -49,12 +33,10 @@ const Register = () => {
           </Text>
 
           <AppForm
-            initialValues={{ name: "", nickName: "", email: "", gender: "" }}
-            // @ts-ignore
-            onSubmit={(values: any) => handleSubmit(values)}
-            validationSchema={validationSchema}
+            initialValues={initialValues}
+            onSubmit={(values) => handleSubmit(values)}
+            validationSchema={registerValidationSchema}
           >
-            {/* @ts-ignore */}
             <FormField
               name={"name"}
               width={"80"}

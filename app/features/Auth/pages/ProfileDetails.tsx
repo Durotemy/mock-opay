@@ -46,7 +46,7 @@ const ProfileDetails = ({ route }: any) => {
       <ActivityIndicator visible={isPending} />
       <AppKeyboardAvoidingView>
         <View className=" flex h-full justify-center my-auto">
-          <Text className="text-center my-auto  h-[1/5]   text-green font-bold  flex text-[20px]">
+          <Text className="text-center my-auto  h-[1/5]   text-primaryColor font-bold  flex text-[20px]">
             Enter more of your details
           </Text>
           <View className="flex my-auto h-4/5">

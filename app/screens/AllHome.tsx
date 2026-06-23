@@ -13,8 +13,8 @@ import { AntDesign } from "@expo/vector-icons";
 import { Octicons } from "@expo/vector-icons";
 import Details from "./Details";
 import MoreDetails from "./MoreDetails";
-import { userUser } from "../context/userContext";
-import FundAccount from "../Modal/FundAccount";
+import { useUser } from "../context/userContext";
+import FundAccount from "../features/Fund/FundAccount";
 import axios from "axios";
 import colors from "../constants/Colors";
 // import { usehandleRefresh } from "../helper/DashBoardHelper";
@@ -28,7 +28,7 @@ const AllHome: React.FC<Props> = () => {
   const [showBalance, setShowBalance] = useState(true);
   const [showModal, setShowModal] = useState<boolean>(false);
 
-  const { user } = userUser();
+  const { user } = useUser();
   // const { loader, refresh, refreshDetails } = usehandleRefresh();
 
   useEffect(() => {
@@ -113,7 +113,7 @@ const AllHome: React.FC<Props> = () => {
               Transaction History {">"}
             </Text>
             <TouchableOpacity
-              className="p-2 rounded-2xl align-center text-center  bg-white text-green flex flex-row"
+              className="p-2 rounded-2xl align-center text-center  bg-white text-primaryColor flex flex-row"
               onPress={handleFund}
             >
               <AntDesign name="plus" size={20} color={colors.primaryColor} />

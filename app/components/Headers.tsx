@@ -9,7 +9,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Ionicons } from "@expo/vector-icons";
 import routes from "../navigation/routes";
-import { userUser } from "../context/userContext";
+import { useUser } from "../context/userContext";
 import { RootStackParamList } from "../navigation/HomeNavigator";
 import colors from "../constants/Colors";
 
@@ -20,7 +20,7 @@ const Headers = () => {
   const [facing, setFacing] = useState("back");
   const [permission, requestPermission] = useCameraPermissions();
 
-  const { user } = userUser();
+  const { user } = useUser();
   const toggleCameraFacing = () => {
     navigation.navigate(routes.scan);
   };

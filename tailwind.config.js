@@ -17,7 +17,7 @@ module.exports = {
       green: "#00B876",
       primaryColor: "#577067",
       secondaryColor: "#7b7542",
-      lightGreen: "#d0f7e9",
+      lightGreen: "#6d7a75",
       lighterGreen: "#ecfaf5",
       black: "#000000",
       "gray-dark": "#273444",

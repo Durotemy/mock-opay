@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoginProps, RegisterDTO } from "../types";
 import { login, register } from "../api/userApi";
-import { userUser } from "@/app/context/userContext";
+import { useUser } from "@/app/context/userContext";
 import { storeUserData } from "@/app/utility/cache";
 
 const useLoginUser = () => {
-  const { setUser } = userUser();
+  const { setUser } = useUser();
 
   const queryClient = useQueryClient();
 
@@ -19,7 +19,7 @@ const useLoginUser = () => {
     },
 
     onError: (error) => {
-      console.error("Failed to create user:", error);
+      // console.error("Failed to create user:", error);
     },
   });
 

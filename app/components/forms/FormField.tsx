@@ -11,6 +11,7 @@ interface FormFieldProps {
   placeholder: string;
   icon: string;
   otherProps?: any;
+  editable?: boolean;
 }
 
 const FormField = ({ name, width = "100%", ...otherProps }: FormFieldProps) => {
@@ -26,6 +27,7 @@ const FormField = ({ name, width = "100%", ...otherProps }: FormFieldProps) => {
         onChangeText={(text: string) => setFieldValue(name, text)}
         value={typedValues[name]}
         width={width}
+        editable
         {...otherProps}
       />
       <ErrorMessage error={errors[name]} visible={touched[name]} />

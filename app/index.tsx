@@ -5,11 +5,11 @@ import AuthNavigator from "./navigation/AuthNavigator";
 import { NavigationIndependentTree } from "@react-navigation/native";
 import { QueryClientProvider } from "@tanstack/react-query";
 
-import { userUser, UserProvider } from "./context/userContext";
+import { useUser, UserProvider } from "./context/userContext";
 import { queryClient } from "./queryClient";
 
 const App = () => {
-  const { user } = userUser();
+  const { user } = useUser();
   console.log("user", user);
   return (
     <QueryClientProvider client={queryClient}>

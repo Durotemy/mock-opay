@@ -52,10 +52,10 @@ const SlideItem = ({ item }: any) => {
             />
           </View>
           <View className="w-9/12  rounded p-1">
-            <Text className="font-bold capitalize my-1 text-green">
+            <Text className="font-bold capitalize my-1 text-primaryColor">
               {item.title}
             </Text>
-            <Text className="text-green">{item.description}</Text>
+            <Text className="text-primaryColor">{item.description}</Text>
           </View>
         </View>
 

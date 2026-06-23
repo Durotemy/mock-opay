@@ -27,7 +27,7 @@ const Register = () => {
     <Screen>
       <AppKeyboardAvoidingView>
         <View className="flex h-full justify-center">
-          <Text className="  my-4 py-4  text-green text-center font-bold  flex text-[20px]">
+          <Text className="  my-4 py-4  text-primaryColor text-center font-bold  flex text-[20px]">
             Enter your details to register
           </Text>
 

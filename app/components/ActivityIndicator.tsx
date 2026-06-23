@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   },
   overlay: {
     position: "absolute",
-    backgroundColor: "white",
+    backgroundColor: "transparent",
     height: "100%",
     opacity: 0.95,
     width: "100%",

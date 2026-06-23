@@ -19,7 +19,6 @@ const Details = () => {
     if (name == "opay") {
       navigation.navigate(routes.opay);
     }
-    console.log("route", name);
   };
   return (
     <View
@@ -59,7 +58,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const data = [
+const data: MenuItem[] = [
   {
     id: "1",
     name: "opay",
@@ -79,3 +78,10 @@ const data = [
     icon: "share-all-outline",
   },
 ];
+
+type MenuItem = {
+  id: string;
+  name: string;
+  title: string;
+  icon: IconName;
+};

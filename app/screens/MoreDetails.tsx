@@ -17,7 +17,7 @@ const MoreDetails = () => {
   const renderItem = ({ item }: any) => (
     <TouchableOpacity className="items-center justify-center">
       <TouchableOpacity
-        className="bg-lighterGreen  flex flex-col items-center justify-center  h-12 w-12  ml-5 mr-5 mt-2 mb-2"
+        className="bg-lightGreen  flex flex-col items-center justify-center  h-12 w-12  ml-5 mr-5 mt-2 mb-2"
         style={styles.item}
       >
         <MaterialCommunityIcons

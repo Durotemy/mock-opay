@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -19,53 +19,59 @@ import colors from "../../../constants/Colors";
 import { formatMoney } from "../../../shared";
 import { Props } from "../types";
 import useRefreshing from "../hooks/useRefreshing";
+import CustomActionSheet from "@/app/components/Shared/CustomActionSheet";
+import { ActionSheetRef } from "react-native-actions-sheet";
 // import { usehandleRefresh } from "../helper/DashBoardHelper";
 
 const Dashboard: React.FC<Props> = () => {
+  const { onRefresh, refreshing } = useRefreshing();
+  const { user } = useUser();
+  const sheetRef = useRef<ActionSheetRef>(null);
+
   const [showBalance, setShowBalance] = useState(true);
   const [showModal, setShowModal] = useState<boolean>(false);
-
-  const { onRefresh, refreshing } = useRefreshing();
-
-  const { user } = useUser();
-  // const { loader, refresh, refreshDetails } = usehandleRefresh();
-
-  useEffect(() => {
-    if (user?.phoneNumber) {
-      // refresh(user.phoneNumber);
-    }
-  }, [user?.phoneNumber]);
+  const [sheetContent, setSheetContent] = useState({
+    title: "",
+    message: "",
+  });
 
   const handledetails = () => {
     setShowBalance((prev) => !prev);
   };
+
   const handleFund = () => {
     setShowModal(true);
   };
 
-  const details = {
-    phone: user.phone,
+  const refreshingData = async () => {
+    if (!user) return;
+
+    try {
+      await onRefresh(user.phone);
+    } catch (error) {
+      setSheetContent({
+        title: "Error",
+        message: "Cannot display currunt balance now",
+      });
+    }
   };
-  console.log("details", details);
 
   useEffect(() => {
-    if (user?.phoneNumber) {
+    if (sheetContent.title || sheetContent.message) {
+      sheetRef.current?.show();
     }
-  }, [user?.phoneNumber]);
-
-  const refreshingData = async () => {
-    try {
-      onRefresh(user.phone);
-      // setUser(refresh.data.user);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  }, [sheetContent]);
 
   return (
     <Screen>
       {showModal && (
-        <FundAccount showModal={showModal} setShowModal={setShowModal} />
+        <FundAccount
+          showModal={showModal}
+          setShowModal={setShowModal}
+          showSheet={(content) => {
+            setSheetContent(content);
+          }}
+        />
       )}
       <Headers />
       <View className="bg-primaryColor h-38 mt-4 rounded-md flex flex-row justify-between shadow-2xl p-4">
@@ -84,8 +90,6 @@ const Dashboard: React.FC<Props> = () => {
             justifyContent: "space-between",
             padding: 8,
           }}
-
-          //
         >
           <View className="flex flex-col  text-white">
             <View className="flex flex-row py-2">
@@ -125,6 +129,11 @@ const Dashboard: React.FC<Props> = () => {
       </View>
       <Details />
       <MoreDetails />
+      <CustomActionSheet
+        ref={sheetRef}
+        title={sheetContent.title}
+        message={sheetContent.message}
+      />
     </Screen>
   );
 };

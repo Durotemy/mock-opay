@@ -29,7 +29,7 @@ const Login = () => {
 
   const sheetRef = useRef<ActionSheetRef>(null);
 
-  const [error, setError] = useState({
+  const [sheetContent, setSheetContent] = useState({
     title: "",
     message: "",
   });
@@ -40,8 +40,7 @@ const Login = () => {
         navigation.navigate(routes.authsuccess);
       },
       onError: (error: any) => {
-        console.log("ererere", error);
-        setError({
+        setSheetContent({
           title: "Login Failed",
           message:
             error?.response?.data?.message ??
@@ -55,10 +54,10 @@ const Login = () => {
   };
 
   useEffect(() => {
-    if (error.title || error.message) {
+    if (sheetContent.title || sheetContent.message) {
       sheetRef.current?.show();
     }
-  }, [error]);
+  }, [sheetContent]);
 
   const handleRegistration = () => {
     navigation.navigate(routes.register);
@@ -126,8 +125,8 @@ const Login = () => {
 
       <CustomActionSheet
         ref={sheetRef}
-        title={error.title}
-        message={error.message}
+        title={sheetContent.title}
+        message={sheetContent.message}
       />
     </Screen>
   );

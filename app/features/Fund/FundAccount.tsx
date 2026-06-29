@@ -6,33 +6,38 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import AppForm from "../../components/forms/Forms";
 import SubmitButton from "../../components/forms/SubmitButton";
 import FormField from "../../components/forms/FormField";
 import { useUser } from "../../context/userContext";
-import { fundWallet } from "../../api/api";
 import AppKeyboardAvoidingView from "../../components/KeyboardAvoidScrolling";
 import { fundAccountProps, Props } from "./types";
 import useFundUser from "./hooks";
 import { validationSchema } from "./utils";
 import ActivityIndicator from "@/app/components/ActivityIndicator";
 
-const FundAccount: React.FC<Props> = ({ setShowModal }) => {
+const FundAccount: React.FC<Props> = ({ setShowModal, showSheet }) => {
   const { user } = useUser();
-
   const { mutate, isPending } = useFundUser();
 
   const handleSubmit = async (values: fundAccountProps) => {
     mutate(values, {
-      onSuccess: () => {
+      onSuccess: (data) => {
         setShowModal(false);
+        showSheet({
+          title: "Success",
+          message: data?.message ?? "Account funded successfully",
+        });
       },
-      onError: (error) => {
-        Alert.alert("Something went wrong");
+      onError: (data) => {
+        setShowModal(false);
+        showSheet({
+          title: "Failure",
+          message: data?.message ?? "Account failed to fund",
+        });
       },
     });
-    // setShowModal(false);
   };
 
   const closeModal = () => {
@@ -54,7 +59,9 @@ const FundAccount: React.FC<Props> = ({ setShowModal }) => {
                 className="absolute right-0"
                 onPress={closeModal}
               >
-                <Text className=" px-2 text-[20px] text-primaryColor">X</Text>
+                <Text className=" px-2 py-2 text-[20px] font-bold text-primaryColor">
+                  X
+                </Text>
               </TouchableOpacity>
               <View className="w-10/12 flex mx-auto">
                 <AppForm

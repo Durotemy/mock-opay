@@ -13,19 +13,14 @@ const useFundUser = () => {
   const mutation = useMutation({
     mutationFn: (data: fundAccountProps) => fundWallet(data),
     onSuccess: async (data, setShowModal) => {
-      console.log("datadata", data);
       const updatedUser = data.user;
 
       setUser(updatedUser);
       await storeUserData(updatedUser);
       queryClient.invalidateQueries({ queryKey: ["user"] });
-      Alert.alert(data.message);
-      //   setShowModal(false)
     },
 
-    onError: (error) => {
-      Alert.alert("Something went wrong");
-    },
+    onError: (error) => {},
   });
 
   return mutation;

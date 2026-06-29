@@ -13,9 +13,11 @@ const CustomActionSheet = forwardRef<ActionSheetRef, Props>(
     return (
       <ActionSheet ref={ref} gestureEnabled>
         <View className="p-6">
-          <AppText className="text-xl font-bold">{title}</AppText>
+          <AppText className="text-xl font-bold text-primaryColor">
+            {title}
+          </AppText>
 
-          <AppText className="mt-3">{message}</AppText>
+          <AppText className="mt-3 text-black">{message}</AppText>
         </View>
       </ActionSheet>
     );

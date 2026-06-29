@@ -20,12 +20,13 @@ const useRefreshing = () => {
     },
 
     onError: (error) => {
+      return error;
       console.log(error);
     },
   });
 
   const onRefresh = async (phone: string) => {
-    await mutation.mutateAsync({ phone });
+    return await mutation.mutateAsync({ phone });
   };
 
   return {

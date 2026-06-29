@@ -20,7 +20,7 @@ const FormField = ({ name, width = "100%", ...otherProps }: FormFieldProps) => {
   const typedValues = values as { [key: string]: string };
 
   return (
-    <View className="flex flex-col mt-4">
+    <View className="flex flex-col mt-4 mb-4">
       <Text className="capitalize text-primaryColor">{name}</Text>
       <AppTextInput
         onBlur={() => setFieldTouched(name)}

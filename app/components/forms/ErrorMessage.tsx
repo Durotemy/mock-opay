@@ -15,7 +15,7 @@ const ErrorMessage = ({ error, visible }: Error) => {
   return <Input style={styles.error}>{error}</Input>;
 };
 const styles = StyleSheet.create({
-  error: { color: colors.bloodRed },
+  error: { color: colors.bloodRed, marginVertical: 4 },
 });
 
 export default ErrorMessage;

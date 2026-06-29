@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View, TouchableOpacity, Alert } from "react-native";
 import Screen from "../../../screens/Screen";
 import AppForm from "@/app/components/forms/Forms";
@@ -19,22 +19,46 @@ import { validationSchema } from "@/app/helper/authValidationValidation";
 import useLoginUser from "../hooks/useLoginUser";
 import { LoginProps } from "../types";
 import colors from "@/app/constants/Colors";
+import CustomActionSheet from "@/app/components/Shared/CustomActionSheet";
+import { ActionSheetRef } from "react-native-actions-sheet";
 
 const Login = () => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
 
   const { mutate, isPending } = useLoginUser();
 
+  const sheetRef = useRef<ActionSheetRef>(null);
+
+  const [error, setError] = useState({
+    title: "",
+    message: "",
+  });
+
   const handleSubmit = (values: LoginProps) => {
     mutate(values, {
-      onSuccess: (user) => {
+      onSuccess: () => {
         navigation.navigate(routes.authsuccess);
       },
-      onError: (error) => {
-        Alert.alert("Something went wrong");
+      onError: (error: any) => {
+        console.log("ererere", error);
+        setError({
+          title: "Login Failed",
+          message:
+            error?.response?.data?.message ??
+            error?.message ??
+            "Something went wrong.",
+        });
+
+        sheetRef.current?.show();
       },
     });
   };
+
+  useEffect(() => {
+    if (error.title || error.message) {
+      sheetRef.current?.show();
+    }
+  }, [error]);
 
   const handleRegistration = () => {
     navigation.navigate(routes.register);
@@ -43,6 +67,7 @@ const Login = () => {
   if (isPending) {
     return <ActivityIndicator visible={isPending} />;
   }
+
   return (
     <Screen>
       <AppKeyboardAvoidingView>
@@ -98,6 +123,12 @@ const Login = () => {
           </View>
         </View>
       </AppKeyboardAvoidingView>
+
+      <CustomActionSheet
+        ref={sheetRef}
+        title={error.title}
+        message={error.message}
+      />
     </Screen>
   );
 };

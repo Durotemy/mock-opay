@@ -35,7 +35,7 @@ const Details = () => {
             <MaterialCommunityIcons
               name={ele.icon}
               size={25}
-              color={colors.primaryColor}
+              color={colors.medium}
               className="font-bold"
             />
           </View>

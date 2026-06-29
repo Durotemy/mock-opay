@@ -3,7 +3,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import routes from "./routes";
 import { Home } from "../screens";
 import Cardss from "../screens/Cardss";
-import AllHome from "../screens/AllHome";
+import AllHome from "../features/Dashboard/page/dashboard";
 import HandleScan from "../screens/HandleScan";
 import Profile from "../screens/PersonalDetails.tsx/Profile";
 import ProfilePhoto from "../screens/PersonalDetails.tsx/ProfilePhoto";

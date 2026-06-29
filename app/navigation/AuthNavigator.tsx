@@ -4,7 +4,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import routes from "./routes";
 import Login from "../features/Auth/pages/Login";
 import Register from "../screens/auth/Register";
-import AllHome from "../screens/AllHome";
+import AllHome from "../features/Dashboard/page/dashboard";
 import ProfileDetails from "../features/Auth/pages/ProfileDetails";
 import SuccessPage from "../screens/auth/SuccessPage";
 

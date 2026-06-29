@@ -7,26 +7,25 @@ import {
   ScrollView,
   RefreshControl,
 } from "react-native";
-import Screen from "./Screen";
-import Headers from "../components/Headers";
+import Screen from "../../../screens/Screen";
+import Headers from "../../../components/Headers";
 import { AntDesign } from "@expo/vector-icons";
 import { Octicons } from "@expo/vector-icons";
-import Details from "./Details";
-import MoreDetails from "./MoreDetails";
-import { useUser } from "../context/userContext";
-import FundAccount from "../features/Fund/FundAccount";
-import axios from "axios";
-import colors from "../constants/Colors";
+import Details from "../../../screens/Details";
+import MoreDetails from "../../../screens/MoreDetails";
+import { useUser } from "../../../context/userContext";
+import FundAccount from "../../Fund/FundAccount";
+import colors from "../../../constants/Colors";
+import { formatMoney } from "../../../shared";
+import { Props } from "../types";
+import useRefreshing from "../hooks/useRefreshing";
 // import { usehandleRefresh } from "../helper/DashBoardHelper";
 
-interface Props {
-  showModal: boolean;
-  setShowModal: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-const AllHome: React.FC<Props> = () => {
+const Dashboard: React.FC<Props> = () => {
   const [showBalance, setShowBalance] = useState(true);
   const [showModal, setShowModal] = useState<boolean>(false);
+
+  const { onRefresh, refreshing } = useRefreshing();
 
   const { user } = useUser();
   // const { loader, refresh, refreshDetails } = usehandleRefresh();
@@ -45,18 +44,18 @@ const AllHome: React.FC<Props> = () => {
   };
 
   const details = {
-    phone: user?.phone,
+    phone: user.phone,
   };
   console.log("details", details);
 
   useEffect(() => {
     if (user?.phoneNumber) {
-      // refresh(user.phoneNumber);
     }
   }, [user?.phoneNumber]);
 
-  const onRefresh = async () => {
+  const refreshingData = async () => {
     try {
+      onRefresh(user.phone);
       // setUser(refresh.data.user);
     } catch (error) {
       console.error(error);
@@ -71,14 +70,14 @@ const AllHome: React.FC<Props> = () => {
       <Headers />
       <View className="bg-primaryColor h-38 mt-4 rounded-md flex flex-row justify-between shadow-2xl p-4">
         <ScrollView
-          //   refreshControl={
-          //     <RefreshControl
-          //       refreshing={RefreshControl}
-          //       onRefresh={onRefresh}
-          //       colors={["green"]}
-          //       progressBackgroundColor="#ffffff"
-          //     />
-          //   }
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={refreshingData}
+              colors={["green"]}
+              progressBackgroundColor="#ffffff"
+            />
+          }
           contentContainerStyle={{
             display: "flex",
             flexDirection: "row",
@@ -105,7 +104,7 @@ const AllHome: React.FC<Props> = () => {
             </View>
 
             <Text className="text-2xl text-white font-bold">
-              {!showBalance ? "****" : `₦${user?.balance}`}
+              {!showBalance ? "****" : `₦${formatMoney(user?.balance ?? 0)}`}
             </Text>
           </View>
           <View className="flex flex-col justify-around">
@@ -130,6 +129,4 @@ const AllHome: React.FC<Props> = () => {
   );
 };
 
-export default AllHome;
-
-const styles = StyleSheet.create({});
+export default Dashboard;

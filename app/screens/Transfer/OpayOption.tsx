@@ -19,6 +19,7 @@ import {
 } from "@react-navigation/native";
 import ActivityIndicator from "@/app/components/ActivityIndicator";
 import { getAlluser } from "@/app/api/api";
+import colors from "@/app/constants/Colors";
 
 interface DataItem {
   name: string;
@@ -95,8 +96,12 @@ const OpayOption = () => {
         />
 
         <View className="bg-lightGreen mt-8 mb-4 py-2 rounded-xl flex-row items-center  flex px-2">
-          <MaterialCommunityIcons name="cash-plus" size={24} color="#00B876" />
-          <Text className="text-primaryColor font-bold p-2">
+          <MaterialCommunityIcons
+            name="cash-plus"
+            size={24}
+            color={colors.lightGrayTwo}
+          />
+          <Text className="text-white font-bold p-2">
             Instant, Zero Issues, Free
           </Text>
         </View>
@@ -130,45 +135,6 @@ const OpayOption = () => {
 };
 
 export default OpayOption;
-
-// const data = [
-//     {
-//         name: 'David Olusanya Gabriel',
-//         number: '09022778899'
-//     },
-//     {
-//         name: 'Doris Ikhimwin Osarenren',
-//         number: '08023370998'
-//     },
-//     {
-//         name: 'Oreoluwa Banimoh',
-//         number: '09023370998'
-//     },
-//     {
-//         name: 'Deborah Osayuwa',
-//         number: '07023370998'
-//     },
-//     {
-//         name: "Adewale Ademola",
-//         number: "0978915201"
-//     },
-//     {
-//         name: 'John Doe',
-//         number: "083472846782"
-//     },
-//     {
-//         name: "Femi Lazarus",
-//         number: '08066998872'
-//     },
-//     {
-//         name: "Opeoluwa Ojo",
-//         number: '08060098872'
-//     },
-//     {
-//         name: "Sunday Peter",
-//         number: '08066798872'
-//     }
-// ]
 
 const styles = StyleSheet.create({
   row: {

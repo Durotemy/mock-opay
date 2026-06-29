@@ -1,50 +1,51 @@
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import React, { useState } from 'react'
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import React, { useState } from "react";
+import { InputFieldProps } from "./types";
 
 interface textProps {
-    text: string
-}
-
-interface InputFieldProps {
-    onSearch: (text: string) => void;
-    placeholder: 'text'
+  text: string;
 }
 
 const InputField: React.FC<InputFieldProps> = ({ onSearch, placeholder }) => {
+  const [searchText, setSearchText] = useState<string>("");
 
-    const [searchText, setSearchText] = useState<string>('')
+  const handleSearch = (text: string) => {
+    setSearchText(text);
+    onSearch(text);
+  };
+  const handleCancel = () => {
+    setSearchText("");
+    onSearch("");
+  };
+  return (
+    <View className="py-2 px-2 border border-gray rounded-lg bg-white flex flex-row justify-between ">
+      <TextInput
+        placeholder={placeholder}
+        onChangeText={handleSearch}
+        value={searchText}
+      />
+      {searchText && (
+        <TouchableOpacity
+          onPress={handleCancel}
+          className="rounded-xl cursor-pointer"
+        >
+          <Text className="text-gray text-[20px]">x</Text>
+        </TouchableOpacity>
+      )}
+    </View>
+  );
+};
 
-    const handleSearch = (text: string) => {
-        setSearchText(text);
-        onSearch(text);
-    }
-    const handleCancel = () => {
-        setSearchText('');
-        onSearch('');
-    }
-    return (
-        <View className="py-2 px-2 border border-gray rounded-lg bg-white flex flex-row justify-between ">
-            <TextInput
-                placeholder={placeholder}
-                onChangeText={handleSearch}
-                value={searchText}
-            />
-            {
-                searchText && (
-                    <TouchableOpacity onPress={handleCancel} className="rounded-xl cursor-pointer">
-                        <Text className="text-gray text-[20px]">x</Text>
-                    </TouchableOpacity>
-                )
-            }
-
-        </View>
-    )
-}
-
-export default InputField
+export default InputField;
 
 const styles = StyleSheet.create({
-    input: {
-        elevation: 10,
-    }
-})
+  input: {
+    elevation: 10,
+  },
+});

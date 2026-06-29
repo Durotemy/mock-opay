@@ -137,7 +137,9 @@ const TransferModal = ({ setShowModal, data, transfer }: any) => {
         <View style={styles.bottomSheet}>
           <View>
             <TouchableOpacity onPress={handleClose}>
-              <Text className="text-3xl p-2 text-gray">x</Text>
+              <Text className=" px-2 py-2 text-[20px] font-bold text-primaryColor">
+                x
+              </Text>
             </TouchableOpacity>
           </View>
           <View className="flex flex-row justify-center items-end">
@@ -181,19 +183,14 @@ const TransferModal = ({ setShowModal, data, transfer }: any) => {
             </TouchableOpacity>
           </View>
 
-          <View style={styles.greenBox} className="  rounded-lg">
-            <View>
-              <Text className="text-gray p-2">
-                Enjoy daily return and seamless payment
-              </Text>
+          <View className="absolute bottom-4 left-0 right-0 items-center">
+            <View className="w-11/12">
+              <Button
+                text={AllowtoPay() ? "Pay" : "Insufficient Funds"}
+                onPress={handlePay}
+                disabled={!AllowtoPay()}
+              />
             </View>
-          </View>
-          <View style={styles.btn}>
-            <Button
-              text={AllowtoPay() ? "Pay" : "Insufficient Funds"}
-              onPress={handlePay}
-              disabled={!AllowtoPay()}
-            />
           </View>
         </View>
       </View>
@@ -205,13 +202,11 @@ export default TransferModal;
 
 const styles = StyleSheet.create({
   btn: {
-    // padding: 10,
     position: "absolute",
-    right: 0,
-    // alignItems: "center",
-    justifyContent: "center",
     bottom: 1,
-    width: "100%",
+    // backgroundColor: "red",
+    right: 0,
+    left: 0,
   },
   greenBox: {
     backgroundColor: "#e2f5eb",

@@ -28,7 +28,7 @@ export type RegisterDTO = {
 
 export type RegisterResponse = {
   userId: string;
-  messag: string;
+  message: string;
 };
 
 export type LoginProps = {

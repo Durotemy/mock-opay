@@ -13,7 +13,7 @@ const useCreateUser = () => {
     },
 
     onError: (error) => {
-      console.error("Failed to create user:", error);
+      // console.error("Failed to create user:", error);
     },
   });
 

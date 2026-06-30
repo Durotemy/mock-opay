@@ -13,7 +13,7 @@ export const register = async (
   return response.data;
 };
 
-export const login = async (data: LoginProps): Promise<LoginResponse> => {
+export const loginUser = async (data: LoginProps): Promise<LoginResponse> => {
   const response = await api.post<LoginResponse>("/login", data);
   return response.data;
 };

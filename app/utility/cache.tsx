@@ -1,18 +1,41 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { UserResponse } from "../features/Auth/types";
+import { LoginResponse, UserResponse } from "../features/Auth/types";
+import * as SecureStore from "expo-secure-store";
+
+const STORAGE_KEYS = {
+  USER: "userData",
+  TOKEN: "accessToken",
+} as const;
 
 const storeUserData = async (userData: UserResponse) => {
   try {
-    await AsyncStorage.setItem("userData", JSON.stringify(userData));
+    await AsyncStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(userData));
   } catch (error) {
     console.error("Error storing user data:", error);
     throw error;
   }
 };
 
-const getUserData = async () => {
+const storeUserToken = async (token: string) => {
   try {
-    const userData = await AsyncStorage.getItem("userData");
+    await SecureStore.setItemAsync(STORAGE_KEYS.TOKEN, token);
+  } catch (error) {
+    throw error;
+  }
+};
+
+const getUserToken = async () => {
+  try {
+    const res = await SecureStore.getItemAsync(STORAGE_KEYS.TOKEN);
+    return res;
+  } catch (error) {
+    throw error;
+  }
+};
+
+const getUserData = async (): Promise<UserResponse | null> => {
+  try {
+    const userData = await AsyncStorage.getItem(STORAGE_KEYS.USER);
     return userData ? JSON.parse(userData) : null;
   } catch (error) {
     console.error("Error fetching user data:", error);
@@ -22,10 +45,25 @@ const getUserData = async () => {
 
 const removeUserData = async () => {
   try {
-    await AsyncStorage.removeItem("userData");
+    await AsyncStorage.removeItem(STORAGE_KEYS.USER);
   } catch (error) {
     console.error("Error removing user data:", error);
     throw error;
   }
 };
-export { storeUserData, getUserData, removeUserData };
+
+const clearAuth = async (): Promise<void> => {
+  await Promise.all([
+    AsyncStorage.removeItem(STORAGE_KEYS.USER),
+    SecureStore.deleteItemAsync(STORAGE_KEYS.TOKEN),
+  ]);
+};
+
+export {
+  storeUserData,
+  getUserData,
+  storeUserToken,
+  removeUserData,
+  getUserToken,
+  clearAuth,
+};

@@ -1,20 +1,18 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoginProps, RegisterDTO } from "../types";
-import { login, register } from "../api/userApi";
+import { loginUser, register } from "../api/userApi";
 import { useUser } from "@/app/context/userContext";
-import { storeUserData } from "@/app/utility/cache";
 
 const useLoginUser = () => {
-  const { setUser } = useUser();
+  const { login } = useUser();
 
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: (data: LoginProps) => login(data),
-    onSuccess: (data) => {
-      console.log("datadata123", data);
-      setUser(data.user);
-      storeUserData(data.user);
+    mutationFn: (data: LoginProps) => loginUser(data),
+    onSuccess: async (data) => {
+      await login(data);
+
       queryClient.invalidateQueries({ queryKey: ["user"] });
     },
 

@@ -1,9 +1,13 @@
 import { ReactNode } from "react";
-import { UserResponse } from "../features/Auth/types";
+import { LoginResponse, UserResponse } from "../features/Auth/types";
 
 export type UserContextType = {
   user: UserResponse | null;
   setUser: React.Dispatch<React.SetStateAction<UserResponse | null>>;
+  loading: boolean;
+  // login: () => void;
+  logout: () => void;
+  login: (data: LoginResponse) => Promise<void>;
 };
 export type UserProviderProps = {
   children: ReactNode;

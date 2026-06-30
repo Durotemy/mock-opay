@@ -3,6 +3,7 @@ import axios, {
   AxiosResponse,
   InternalAxiosRequestConfig,
 } from "axios";
+import { clearAuth, getUserToken } from "./utility/cache";
 
 const api = axios.create({
   baseURL: "https://mock-opay-backend.onrender.com",
@@ -12,15 +13,13 @@ const api = axios.create({
   },
 });
 
-// Request interceptor
 api.interceptors.request.use(
   async (config: InternalAxiosRequestConfig) => {
-    // Example: attach auth token
-    // const token = await getAccessToken();
+    const token = await getUserToken();
 
-    // if (token) {
-    //   config.headers.Authorization = `Bearer ${token}`;
-    // }
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
 
     console.log(
       `[${config.method?.toUpperCase()}] ${config.baseURL}${config.url}`,
@@ -39,8 +38,6 @@ api.interceptors.response.use(
 
     switch (status) {
       case 401:
-        // logout user
-        // navigate to login
         break;
 
       case 403:

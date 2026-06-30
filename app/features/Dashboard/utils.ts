@@ -1,4 +1,4 @@
-export function formatMoney(amount: number, decimals = 2) {
+export function formatMoney(amount: any, decimals = 2) {
   if (Number.isNaN(amount)) {
     throw new Error("Invalid number input");
   }

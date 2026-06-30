@@ -10,8 +10,8 @@ import {
 } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-import useFont from "../hooks/useFont";
-import usePassword from "../hooks/usePassword";
+import useFont from "../../hooks/useFont";
+import usePassword from "../../hooks/usePassword";
 import colors from "@/app/constants/Colors";
 
 interface InputProps {

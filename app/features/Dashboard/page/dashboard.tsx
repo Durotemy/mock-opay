@@ -8,7 +8,7 @@ import {
   RefreshControl,
 } from "react-native";
 import Screen from "../../../screens/Screen";
-import Headers from "../../../components/Headers";
+import Headers from "../../../shared/components/Headers";
 import { AntDesign } from "@expo/vector-icons";
 import { Octicons } from "@expo/vector-icons";
 import Details from "../../../screens/Details";
@@ -16,11 +16,12 @@ import MoreDetails from "../../../screens/MoreDetails";
 import { useUser } from "../../../context/userContext";
 import FundAccount from "../../Fund/FundAccount";
 import colors from "../../../constants/Colors";
-import { formatMoney } from "../../../shared";
+// import { formatMoney } from "../../../shared";
 import { Props } from "../types";
 import useRefreshing from "../hooks/useRefreshing";
-import CustomActionSheet from "@/app/components/Shared/CustomActionSheet";
+import CustomActionSheet from "@/app/shared/components/Shared/CustomActionSheet";
 import { ActionSheetRef } from "react-native-actions-sheet";
+import { formatMoney } from "../utils";
 // import { usehandleRefresh } from "../helper/DashBoardHelper";
 
 const Dashboard: React.FC<Props> = () => {

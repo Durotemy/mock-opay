@@ -16,10 +16,10 @@ import React, {
 } from "react";
 import Screen from "../screens/Screen";
 import BottomSheet, { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
-import HeaderTitle from "../components/HeaderTitle";
+import HeaderTitle from "../shared/components/HeaderTitle";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import SubmitButton from "../components/forms/SubmitButton";
-import { Button } from "../components";
+import SubmitButton from "../shared/components/forms/SubmitButton";
+import { Button } from "../shared/components";
 import * as LocalAuthentication from "expo-local-authentication";
 import {
   useNavigation,
@@ -82,14 +82,14 @@ const TransferModal = ({ setShowModal, data, transfer }: any) => {
   const handlePay = async () => {
     const isBiometricAvailable = await LocalAuthentication.hasHardwareAsync();
 
-    // if (!isBiometricAvailable) {
-    //     Alert.alert('please fill')
-    // }
-    // if (isBiometricAvailable)
-    //     await LocalAuthentication.supportedAuthenticationTypesAsync()
+    if (!isBiometricAvailable) {
+      Alert.alert("please fill");
+    }
+    if (isBiometricAvailable)
+      await LocalAuthentication.supportedAuthenticationTypesAsync();
 
     const savedBio = await LocalAuthentication.isEnrolledAsync();
-    // if (!savedBio) return Alert.alert("no found saved")
+    if (!savedBio) return Alert.alert("no found saved");
 
     const biometricAuth = await LocalAuthentication.authenticateAsync({
       promptMessage: "Login with biometric",

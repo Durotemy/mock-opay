@@ -30,3 +30,20 @@ export type LoginProps = {
   phone: string;
   password: string;
 };
+
+export type UserResponse = {
+  _id: string;
+  __v: string;
+  address: string;
+  balance: number;
+  createdAt: Date;
+  email: string;
+  phone: string;
+  gender: string;
+  name: string;
+  updatedAt: string;
+};
+export type LoginResponse = {
+  token: string;
+  user: UserResponse;
+};

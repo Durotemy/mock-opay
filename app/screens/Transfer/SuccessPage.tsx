@@ -2,8 +2,8 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import React from "react";
 import Screen from "../Screen";
 import { MaterialIcons } from "@expo/vector-icons";
-import HeaderTitle from "@/app/components/HeaderTitle";
-import { Button } from "@/app/components";
+import HeaderTitle from "@/app/shared/components/HeaderTitle";
+import { Button } from "@/app/shared/components";
 import { Details } from "@/app/Modal/TransferModal";
 import {
   useNavigation,

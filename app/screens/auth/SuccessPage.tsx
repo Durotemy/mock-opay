@@ -6,7 +6,7 @@ import {
   NavigationProp,
 } from "@react-navigation/native";
 import Screen from "../Screen";
-import HeaderTitle from "@/app/components/HeaderTitle";
+import HeaderTitle from "@/app/shared/components/HeaderTitle";
 import LottieView from "lottie-react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import ShareReceiptModal from "@/app/Modal/ShareRecieptModal";

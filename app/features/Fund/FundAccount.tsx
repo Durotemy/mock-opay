@@ -7,15 +7,15 @@ import {
   View,
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
-import AppForm from "../../components/forms/Forms";
-import SubmitButton from "../../components/forms/SubmitButton";
-import FormField from "../../components/forms/FormField";
+import AppForm from "../../shared/components/forms/Forms";
+import SubmitButton from "../../shared/components/forms/SubmitButton";
+import FormField from "../../shared/components/forms/FormField";
 import { useUser } from "../../context/userContext";
-import AppKeyboardAvoidingView from "../../components/KeyboardAvoidScrolling";
+import AppKeyboardAvoidingView from "../../shared/components/KeyboardAvoidScrolling";
 import { fundAccountProps, Props } from "./types";
 import useFundUser from "./hooks";
 import { validationSchema } from "./utils";
-import ActivityIndicator from "@/app/components/ActivityIndicator";
+import ActivityIndicator from "@/app/shared/components/ActivityIndicator";
 
 const FundAccount: React.FC<Props> = ({ setShowModal, showSheet }) => {
   const { user } = useUser();

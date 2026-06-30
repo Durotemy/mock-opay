@@ -1,9 +1,9 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import AppForm from "@/app/components/forms/Forms";
-import FormField from "@/app/components/forms/FormField";
-import SubmitButton from "@/app/components/forms/SubmitButton";
-import AppKeyboardAvoidingView from "@/app/components/KeyboardAvoidScrolling";
+import AppForm from "@/app/shared/components/forms/Forms";
+import FormField from "@/app/shared/components/forms/FormField";
+import SubmitButton from "@/app/shared/components/forms/SubmitButton";
+import AppKeyboardAvoidingView from "@/app/shared/components/KeyboardAvoidScrolling";
 import {
   useNavigation,
   ParamListBase,

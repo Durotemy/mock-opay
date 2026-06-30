@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View, TouchableOpacity, Alert } from "react-native";
 import Screen from "../../../screens/Screen";
-import AppForm from "@/app/components/forms/Forms";
-import FormField from "@/app/components/forms/FormField";
-import SubmitButton from "@/app/components/forms/SubmitButton";
-import AppKeyboardAvoidingView from "@/app/components/KeyboardAvoidScrolling";
+import AppForm from "@/app/shared/components/forms/Forms";
+import FormField from "@/app/shared/components/forms/FormField";
+import SubmitButton from "@/app/shared/components/forms/SubmitButton";
+import AppKeyboardAvoidingView from "@/app/shared/components/KeyboardAvoidScrolling";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import {
@@ -14,12 +14,12 @@ import {
 } from "@react-navigation/native";
 import routes from "@/app/navigation/routes";
 import { useAuth } from "@/app/hooks/useAuth";
-import ActivityIndicator from "@/app/components/ActivityIndicator";
+import ActivityIndicator from "@/app/shared/components/ActivityIndicator";
 import { validationSchema } from "@/app/helper/authValidationValidation";
 import useLoginUser from "../hooks/useLoginUser";
 import { LoginProps } from "../types";
 import colors from "@/app/constants/Colors";
-import CustomActionSheet from "@/app/components/Shared/CustomActionSheet";
+import CustomActionSheet from "@/app/shared/components/Shared/CustomActionSheet";
 import { ActionSheetRef } from "react-native-actions-sheet";
 
 const Login = () => {

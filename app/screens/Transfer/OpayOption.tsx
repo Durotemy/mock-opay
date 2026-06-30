@@ -9,15 +9,15 @@ import React, { useState, useEffect } from "react";
 import Screen from "../Screen";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-import HeaderTitle from "@/app/components/HeaderTitle";
-import InputField from "@/app/components/forms/InputField";
+import HeaderTitle from "@/app/shared/components/HeaderTitle";
+import InputField from "@/app/shared/components/forms/InputField";
 import routes from "@/app/navigation/routes";
 import {
   useNavigation,
   ParamListBase,
   NavigationProp,
 } from "@react-navigation/native";
-import ActivityIndicator from "@/app/components/ActivityIndicator";
+import ActivityIndicator from "@/app/shared/components/ActivityIndicator";
 import { getAlluser } from "@/app/api/api";
 import colors from "@/app/constants/Colors";
 

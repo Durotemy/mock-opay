@@ -1,22 +1,21 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-import React from 'react'
-import Screen from './Screen'
-import routes from '../navigation/routes';
-import Headers from '../components/Headers';
-import AccountDetails from '../components/AccountDetails';
-
+import React from "react";
+import Screen from "./Screen";
+import routes from "../navigation/routes";
+import Headers from "../shared/components/Headers";
+import AccountDetails from "../shared/components/AccountDetails";
 
 const Home = () => {
   const navigation = useNavigation();
 
-  const handleNavigate = () =>{
+  const handleNavigate = () => {
     // navigation.navigate(routes.cards);
-  }
+  };
   return (
     <Screen>
-      <View >
+      <View>
         <Headers />
         <AccountDetails />
         {/* <TouchableOpacity onPress={handleNavigate}>
@@ -24,8 +23,7 @@ const Home = () => {
         </TouchableOpacity> */}
       </View>
     </Screen>
+  );
+};
 
-  )
-}
-
-export default Home
+export default Home;

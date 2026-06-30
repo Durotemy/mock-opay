@@ -12,7 +12,8 @@ const ActivityIndicator = ({ visible = false }) => {
         autoPlay
         loop
         style={{ width: 200, height: 200 }}
-        source={require("../../app/assets/animations/loader.json")}
+        // source={require("../../app/assets/animations/loader.json")}
+        source={require("../../../app/assets/animations/loader.json")}
       />
     </View>
   );

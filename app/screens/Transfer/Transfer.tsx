@@ -2,12 +2,12 @@ import { StyleSheet, Text, View } from "react-native";
 import React, { useState } from "react";
 import Screen from "../Screen";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import AppForm from "@/app/components/forms/Forms";
-import FormField from "@/app/components/forms/FormField";
+import AppForm from "@/app/shared/components/forms/Forms";
+import FormField from "@/app/shared/components/forms/FormField";
 import * as yup from "yup";
-import SubmitButton from "@/app/components/forms/SubmitButton";
-import AppKeyboardAvoidingView from "@/app/components/KeyboardAvoidScrolling";
-import HeaderTitle from "@/app/components/HeaderTitle";
+import SubmitButton from "@/app/shared/components/forms/SubmitButton";
+import AppKeyboardAvoidingView from "@/app/shared/components/KeyboardAvoidScrolling";
+import HeaderTitle from "@/app/shared/components/HeaderTitle";
 import { TransferModal } from "@/app/Modal";
 
 const num = yup.string() || yup.number();

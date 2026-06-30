@@ -3,7 +3,6 @@ import { useUser } from "@/app/context/userContext";
 import { storeUserData } from "@/app/utility/cache";
 import fundWallet from "./api";
 import { fundAccountProps } from "./types";
-import { Alert } from "react-native";
 
 const useFundUser = () => {
   const { setUser } = useUser();

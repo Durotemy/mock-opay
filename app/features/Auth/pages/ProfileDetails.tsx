@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";
 import Screen from "../../../screens/Screen";
 import AppForm from "@/app/shared/components/forms/Forms";
@@ -16,11 +16,20 @@ import ActivityIndicator from "@/app/shared/components/ActivityIndicator";
 import { registrationValidationSchema } from "../utils";
 import useCreateUser from "../hooks/useRegisterUser";
 import { ProfileStep2, RegisterDTO } from "../types";
+import CustomActionSheet from "@/app/shared/components/Shared/CustomActionSheet";
+import { ActionSheetRef } from "react-native-actions-sheet";
 
 const ProfileDetails = ({ route }: any) => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
   const { name, email, gender } = route.params.values;
   const { isPending, mutate } = useCreateUser();
+
+  const sheetRef = useRef<ActionSheetRef>(null);
+
+  const [sheetContent, setSheetContent] = useState({
+    title: "",
+    message: "",
+  });
 
   const handleSubmit = (values: ProfileStep2) => {
     const data = {
@@ -34,10 +43,13 @@ const ProfileDetails = ({ route }: any) => {
 
     mutate(data, {
       onSuccess: () => {
-        navigation.navigate(routes.authsuccess);
+        navigation.navigate(routes.login);
       },
-      onError: () => {
-        Alert.alert("Something went wrong");
+      onError: (error) => {
+        setSheetContent({
+          title: "Registration Failed",
+          message: error?.message ?? error?.message ?? "Something went wrong.",
+        });
       },
     });
   };
@@ -87,6 +99,11 @@ const ProfileDetails = ({ route }: any) => {
           </View>
         </View>
       </AppKeyboardAvoidingView>
+      <CustomActionSheet
+        ref={sheetRef}
+        title={sheetContent.title}
+        message={sheetContent.message}
+      />
     </Screen>
   );
 };

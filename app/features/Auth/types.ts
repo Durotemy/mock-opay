@@ -26,6 +26,11 @@ export type RegisterDTO = {
   password: string;
 };
 
+export type RegisterResponse = {
+  userId: string;
+  messag: string;
+};
+
 export type LoginProps = {
   phone: string;
   password: string;
@@ -39,6 +44,7 @@ export type UserResponse = {
   createdAt: Date;
   email: string;
   phone: string;
+  phoneNumber?: string;
   gender: string;
   name: string;
   updatedAt: string;

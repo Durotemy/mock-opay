@@ -14,7 +14,7 @@ const useLoginUser = () => {
     onSuccess: (data) => {
       console.log("datadata123", data);
       setUser(data.user);
-      storeUserData(data);
+      storeUserData(data.user);
       queryClient.invalidateQueries({ queryKey: ["user"] });
     },
 

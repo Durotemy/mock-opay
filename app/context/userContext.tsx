@@ -1,10 +1,11 @@
 import React, { useContext, createContext, useState, ReactNode } from "react";
-import { User, UserContextType, UserProviderProps } from "./type";
+import { UserContextType, UserProviderProps } from "./types";
+import { UserResponse } from "../features/Auth/types";
 
 const UserContext = createContext<UserContextType | null>(null);
 
 export const UserProvider = ({ children }: UserProviderProps) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserResponse | null>(null);
 
   return (
     <UserContext.Provider value={{ user, setUser }}>

@@ -12,12 +12,13 @@
       "resizeMode": "contain",
       "backgroundColor": "#00B876"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.durotimi.myapp"
+      "bundleIdentifier": "com.durotimi.myapp",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "This app uses Face ID to securely log you into your account."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -52,9 +53,12 @@
         }
       ],
       [
-        "expo-font",
-        "expo-secure-store"
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow $(DuroPay) to use Face ID."
+        }
       ],
+      ["expo-font", "expo-secure-store"],
       "expo-web-browser",
       "expo-secure-store"
     ],

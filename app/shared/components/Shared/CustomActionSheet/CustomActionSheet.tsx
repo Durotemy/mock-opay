@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, ReactNode } from "react";
 import ActionSheet, { ActionSheetRef } from "react-native-actions-sheet";
 import { View } from "react-native";
 import AppText from "../../Text";
@@ -6,10 +6,11 @@ import AppText from "../../Text";
 type Props = {
   title: string;
   message: string;
+  children?: ReactNode;
 };
 
 const CustomActionSheet = forwardRef<ActionSheetRef, Props>(
-  ({ title, message }, ref) => {
+  ({ title, message, children }, ref) => {
     return (
       <ActionSheet ref={ref} gestureEnabled>
         <View className="p-6">
@@ -18,6 +19,8 @@ const CustomActionSheet = forwardRef<ActionSheetRef, Props>(
           </AppText>
 
           <AppText className="mt-3 text-black">{message}</AppText>
+
+          {children ? <View className="mt-4">{children}</View> : null}
         </View>
       </ActionSheet>
     );

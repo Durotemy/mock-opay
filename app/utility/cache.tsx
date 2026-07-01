@@ -5,6 +5,7 @@ import * as SecureStore from "expo-secure-store";
 const STORAGE_KEYS = {
   USER: "userData",
   TOKEN: "accessToken",
+  BIOMETRICS_ENABLED: "biometricsEnabled",
 } as const;
 
 const storeUserData = async (userData: UserResponse) => {
@@ -14,6 +15,19 @@ const storeUserData = async (userData: UserResponse) => {
     console.error("Error storing user data:", error);
     throw error;
   }
+};
+
+const setBiometricsEnabled = async (enabled: boolean) => {
+  await AsyncStorage.setItem(
+    STORAGE_KEYS.BIOMETRICS_ENABLED,
+    JSON.stringify(enabled),
+  );
+};
+
+const getBiometricsEnabled = async () => {
+  const value = await AsyncStorage.getItem(STORAGE_KEYS.BIOMETRICS_ENABLED);
+
+  return value ? JSON.parse(value) : false;
 };
 
 const storeUserToken = async (token: string) => {
@@ -62,6 +76,8 @@ const clearAuth = async (): Promise<void> => {
 export {
   storeUserData,
   getUserData,
+  setBiometricsEnabled,
+  getBiometricsEnabled,
   storeUserToken,
   removeUserData,
   getUserToken,

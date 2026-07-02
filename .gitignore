@@ -40,4 +40,6 @@ yarn-error.*
 expo-env.d.ts
 # @end expo-cli
 
-mock-opay-firebase-adminsdk-fbsvc-d1180da28fmock-opay-firebase-adminsdk-fbsvc-d1180da28f.json
+# Firebase service account (DO NOT COMMIT)
+mock-opay-firebase-adminsdk-fbsvc-d1180da28f.json
+

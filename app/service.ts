@@ -3,7 +3,7 @@ import axios, {
   AxiosResponse,
   InternalAxiosRequestConfig,
 } from "axios";
-import { clearAuth, getUserToken } from "./utility/cache";
+import { getUserToken } from "./utility/cache";
 
 const api = axios.create({
   baseURL: "https://mock-opay-backend.onrender.com",

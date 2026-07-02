@@ -8,6 +8,7 @@ export type UserContextType = {
   // login: () => void;
   logout: () => void;
   login: (data: LoginResponse) => Promise<void>;
+  authenticateWithBiometrics: () => any;
 };
 export type UserProviderProps = {
   children: ReactNode;

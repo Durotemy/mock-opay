@@ -18,10 +18,17 @@ import { validationSchema } from "./utils";
 import ActivityIndicator from "@/app/shared/components/ActivityIndicator";
 
 const FundAccount: React.FC<Props> = ({ setShowModal, showSheet }) => {
-  const { user } = useUser();
+  const { user, authenticateWithBiometrics } = useUser();
   const { mutate, isPending } = useFundUser();
 
   const handleSubmit = async (values: fundAccountProps) => {
+    const result = await authenticateWithBiometrics();
+
+    if (!result.success) {
+      Alert.alert("Authentication Failed", "Unable to verify your identity.");
+      return;
+    }
+
     mutate(values, {
       onSuccess: (data) => {
         setShowModal(false);

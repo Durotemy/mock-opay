@@ -27,9 +27,12 @@
       },
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
       ],
-      "package": "com.durotimi.myapp"
+      "package": "com.durotimi.myapp",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "bundler": "metro",
@@ -59,12 +62,20 @@
         }
       ],
       ["expo-font", "expo-secure-store"],
+      "expo-notifications",
       "expo-web-browser",
       "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
       "tsconfigPaths": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "c99df0d8-bdd5-4c64-96b2-2240ab4d1e6d"
+      }
+    },
+    "owner": "durotimi"
   }
 }

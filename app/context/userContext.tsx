@@ -86,7 +86,16 @@ export const UserProvider = ({ children }: UserProviderProps) => {
   };
 
   return (
-    <UserContext.Provider value={{ user, setUser, loading, login, logout }}>
+    <UserContext.Provider
+      value={{
+        user,
+        setUser,
+        loading,
+        login,
+        logout,
+        authenticateWithBiometrics,
+      }}
+    >
       {children}
     </UserContext.Provider>
   );

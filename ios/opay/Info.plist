@@ -54,7 +54,7 @@
     <key>NSCameraUsageDescription</key>
     <string>Allow $(DuroPay) to access your camera</string>
     <key>NSFaceIDUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to use Face ID</string>
+    <string>Allow $(DuroPay) to use Face ID.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>Allow $(DuroPay) to access your microphone</string>
     <key>NSPhotoLibraryUsageDescription</key>

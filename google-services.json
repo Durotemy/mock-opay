@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "192034158916",
+    "project_id": "mock-opay",
+    "storage_bucket": "mock-opay.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:192034158916:android:07494ff30464b88f623f11",
+        "android_client_info": {
+          "package_name": "com.durotimi.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsnH7Lww3HZCNoOIE6horteX-vo68cABI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -48,15 +48,15 @@ const App = () => {
 
   useEffect(() => {
     const setupNotifications = async () => {
-      console.log("🚀 Registering for push notifications...");
+      // console.log("🚀 Registering for push notifications...");
 
       const token = await registerForPushNotificationsAsync();
 
       if (token) {
-        console.log("✅ Expo Push Token:", token);
+        // console.log("✅ Expo Push Token:", token);
         setExpoPushToken(token);
       } else {
-        console.log("❌ Failed to obtain Expo Push Token");
+        // console.log("❌ Failed to obtain Expo Push Token");
       }
     };
 
@@ -64,21 +64,21 @@ const App = () => {
 
     if (Platform.OS === "android") {
       Notifications.getNotificationChannelsAsync().then((value) => {
-        console.log("📢 Notification Channels:", value);
+        // console.log("📢 Notification Channels:", value);
         setChannels(value ?? []);
       });
     }
 
     const notificationListener = Notifications.addNotificationReceivedListener(
       (notification) => {
-        console.log("📩 Notification Received:", notification);
+        // console.log("📩 Notification Received:", notification);
         setNotification(notification);
       },
     );
 
     const responseListener =
       Notifications.addNotificationResponseReceivedListener((response) => {
-        console.log("👆 Notification Response:", response);
+        // console.log("👆 Notification Response:", response);
       });
 
     return () => {
@@ -146,7 +146,7 @@ async function registerForPushNotificationsAsync() {
         projectId,
       })
     ).data;
-    console.log(token);
+    // console.log(token);
   } catch (e) {
     token = `${e}`;
   }

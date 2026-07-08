@@ -1,6 +1,6 @@
-import { useNavigation } from '@react-navigation/native';
-import { RouteName } from '../types';
-import routes from '../navigation/routes';
+import { useNavigation } from "@react-navigation/native";
+import { RouteName } from "../navigation/types";
+import routes from "../navigation/routes";
 
 export const navigateToRoute = (routeName: RouteName) => {
   const navigation = useNavigation();

@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet } from "react-native";
 
 import Input from "../Text";
-import colors from "@/app/constants/Colors";
+import colors from "@/app/constants/colors";
 
 interface Error {
   error: string;

@@ -15,7 +15,7 @@ import Details from "../../../screens/Details";
 import MoreDetails from "../../../screens/MoreDetails";
 import { useUser } from "../../../context/userContext";
 import FundAccount from "../../Fund/FundAccount";
-import colors from "../../../constants/Colors";
+import colors from "../../../constants/colors";
 // import { formatMoney } from "../../../shared";
 import { Props } from "../types";
 import useRefreshing from "../hooks/useRefreshing";

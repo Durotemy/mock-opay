@@ -18,7 +18,7 @@ import ActivityIndicator from "@/app/shared/components/ActivityIndicator";
 import { validationSchema } from "@/app/helper/authValidationValidation";
 import useLoginUser from "../hooks/useLoginUser";
 import { LoginProps } from "../types";
-import colors from "@/app/constants/Colors";
+import colors from "@/app/constants/colors";
 import CustomActionSheet from "@/app/shared/components/Shared/CustomActionSheet";
 import { ActionSheetRef } from "react-native-actions-sheet";
 

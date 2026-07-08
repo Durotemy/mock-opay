@@ -19,7 +19,7 @@ import {
 } from "@react-navigation/native";
 import ActivityIndicator from "@/app/shared/components/ActivityIndicator";
 import { getAlluser } from "@/app/api/api";
-import colors from "@/app/constants/Colors";
+import colors from "@/app/constants/colors";
 
 interface DataItem {
   name: string;

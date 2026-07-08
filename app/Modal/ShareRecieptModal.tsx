@@ -43,7 +43,6 @@ export const Details = ({ A, B }: any) => {
 };
 
 const ShareReceiptModal = ({ setShowModal, data, transfer }: any) => {
-  const [open, setOpen] = useState(false);
   const [bottomSheetVisible, setBottomSheetVisible] = useState(true);
 
   const closeModal = () => {
@@ -57,7 +56,8 @@ const ShareReceiptModal = ({ setShowModal, data, transfer }: any) => {
 
       const customFileName = "InvoiceRecepit.pdf";
 
-      const customUri = `${FileSystem.documentDirectory}${customFileName}`;
+      // const customUri = `${FileSystem.documentDirectory}${customFileName}`;
+      const customUri = `${FileSystem?.File}${customFileName}`;
 
       await FileSystem.moveAsync({
         from: pdf.uri,

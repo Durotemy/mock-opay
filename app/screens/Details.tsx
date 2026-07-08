@@ -8,7 +8,7 @@ import {
   NavigationProp,
 } from "@react-navigation/native";
 import routes from "../navigation/routes";
-import colors from "../constants/Colors";
+import colors from "../constants/colors";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 

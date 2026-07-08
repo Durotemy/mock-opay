@@ -1,3 +1,3 @@
-import routes from "./navigation/routes";
+import routes from "./routes";
 
 export type RouteName = keyof typeof routes;

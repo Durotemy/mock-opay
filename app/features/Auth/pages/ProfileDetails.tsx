@@ -11,7 +11,7 @@ import {
   NavigationProp,
 } from "@react-navigation/native";
 import routes from "@/app/navigation/routes";
-import { RouteName } from "@/app/types";
+import { RouteName } from "@/app/navigation/types";
 import ActivityIndicator from "@/app/shared/components/ActivityIndicator";
 import { registrationValidationSchema } from "../utils";
 import useCreateUser from "../hooks/useRegisterUser";

@@ -11,7 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import routes from "../../navigation/routes";
 import { useUser } from "../../context/userContext";
 import { RootStackParamList } from "../../navigation/HomeNavigator";
-import colors from "../../constants/Colors";
+import colors from "../../constants/colors";
 
 const Headers = () => {
   type NavProp = NativeStackNavigationProp<RootStackParamList, "allhome">;

@@ -9,7 +9,7 @@ import {
 import { useWindowDimensions } from "react-native";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import colors from "../constants/Colors";
+import colors from "../constants/colors";
 
 const MoreDetails = () => {
   const { height, width } = useWindowDimensions();
